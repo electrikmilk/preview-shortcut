@@ -1,4 +1,4 @@
-<img width="1052" alt="Shortcut preview" src="docs/images/hero.png" />
+<img width="1012" alt="Shortcut preview" src="docs/images/hero.png" />
 
 # Siri Shortcut Preview for the Web.
 
