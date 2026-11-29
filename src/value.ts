@@ -125,7 +125,7 @@ function renderObjectValue(container: HTMLElement, value?: any) {
                 let varTypeName = attachment.OutputName ?? attachment.Variable ?? attachment.VariableName ?? attachment.PropertyName;
 
                 const inlineVar = renderInlineRef(attachment.Aggrandizements, varTypeName, attachment.Type, attachment.OutputUUID);
-                str = str.replace('\uFFFC', inlineVar.outerHTML);
+                str = str.replace('\uFFFC', () => inlineVar.outerHTML);
             }
             container.innerHTML = str;
             return;
