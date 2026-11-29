@@ -86,6 +86,7 @@ import DeletePhotos from "~/actions/delete-photos";
 import GetWeatherConditions from "~/actions/get-weather-conditions";
 import GetWeatherDetail from "~/actions/get-weather-detail";
 import GetWeatherForecast from "~/actions/get-weather-forecast";
+import GetNetworkDetails from "~/actions/get-network-details";
 
 interface ActionDefinitions {
     [key: string]: ActionDefinition
@@ -190,7 +191,8 @@ export let actions: ActionDefinitions = {
     'weather.currentconditions': GetWeatherConditions,
     'properties.weather.conditions': GetWeatherDetail,
     'weather.forecast': GetWeatherForecast,
-};
+    'getwifi': GetNetworkDetails,
+}
 
 export interface ToggleSetParameters {
     OnValue: number | object
