@@ -476,14 +476,14 @@ export function renderInputs(shortcut: ShortcutData) {
 function toggleModal() {
     const modal = document.querySelector('.sp-modal') as HTMLElement;
     if (modal) {
-        modal.style.display = modal.style.display === 'none' ? 'flex' : 'none';
+        modal.style.display = modal.style.display === 'flex' ? 'none' : 'flex';
     }
 }
 
 function toggleVariables() {
     const modal = document.querySelector('.sp-variables-container') as HTMLElement;
     if (modal) {
-        modal.style.display = modal.style.display === 'none' ? 'flex' : 'none';
+        modal.style.display = modal.style.display === 'flex' ? 'none' : 'flex';
     }
 }
 
