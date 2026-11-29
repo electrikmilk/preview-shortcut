@@ -734,7 +734,8 @@ enum ItemType {
     Number = 3,
     Array = 2,
     Dictionary = 1,
-    Boolean = 4
+    Boolean = 4,
+    File = 5
 }
 
 export function renderDictionary(data: Array<DictionaryItem>) {
@@ -782,46 +783,49 @@ export function renderTreeItems(data: Array<DictionaryItem>) {
             }
         }
 
-        if (item.WFItemType === ItemType.Dictionary || item.WFItemType === ItemType.Array) {
+        // Shortcuts treats a missing WFItemType as Text, and Cherri v2.4.0 omits it for text items.
+        const itemType = item.WFItemType ?? ItemType.Text;
+        if (itemType === ItemType.Dictionary || itemType === ItemType.Array) {
             let items: DictionaryItem[] = [];
 
-            if (item.WFItemType === ItemType.Dictionary) {
+            if (itemType === ItemType.Dictionary) {
                 // @ts-ignore
-                items = item.WFValue.Value.Value["WFDictionaryFieldValueItems"];
+                items = item.WFValue.Value.Value["WFDictionaryFieldValueItems"] ?? [];
             }
-            if (item.WFItemType === ItemType.Array) {
+            if (itemType === ItemType.Array) {
                 // @ts-ignore
-                items = item.WFValue.Value;
+                items = item.WFValue.Value ?? [];
             }
 
-            // @ts-ignore
             children.push(...renderTreeItems(items));
             // @ts-ignore
             values = renderElement('div', {className: 'fade'}, renderText(`${items.length} items`));
         }
 
-        let itemType;
-        switch (item.WFItemType) {
+        let itemTypeName;
+        switch (itemType) {
             case ItemType.Number:
-                itemType = 'Number';
+                itemTypeName = 'Number';
                 break;
             case ItemType.Dictionary:
-                itemType = 'Dictionary';
+                itemTypeName = 'Dictionary';
                 break;
             case ItemType.Boolean:
-                itemType = 'Boolean';
+                itemTypeName = 'Boolean';
                 break;
             case ItemType.Array:
-                itemType = 'Array';
+                itemTypeName = 'Array';
                 break;
             case ItemType.Text:
-                itemType = 'Text';
+                itemTypeName = 'Text';
+                break;
+            case ItemType.File:
+                itemTypeName = 'File';
                 break;
         }
 
-
-        if (!itemType) {
-            itemType = typeof item;
+        if (!itemTypeName) {
+            itemTypeName = typeof item;
             values = renderUnstyledValue(item);
         }
 
@@ -829,7 +833,7 @@ export function renderTreeItems(data: Array<DictionaryItem>) {
             renderElement('div', {className: 'tree-row'},
                 key,
                 // @ts-ignore
-                renderElement('div', {}, renderText(itemType)),
+                renderElement('div', {}, renderText(itemTypeName)),
                 values,
             ),
         ], ...children));

@@ -26,7 +26,7 @@ export interface Aggrandizement {
 
 export interface DictionaryItem {
     WFKey: object,
-    WFItemType: Number,
+    WFItemType?: number,
     WFValue: WFValue,
 }
 
