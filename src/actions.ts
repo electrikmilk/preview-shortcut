@@ -82,6 +82,10 @@ import Hash from "~/actions/hash";
 import GetClipboard from "~/actions/get-clipboard";
 import GetCurrentLocation from "~/actions/get-current-location";
 import AdjustDate from "~/actions/adjust-date";
+import DeletePhotos from "~/actions/delete-photos";
+import GetWeatherConditions from "~/actions/get-weather-conditions";
+import GetWeatherDetail from "~/actions/get-weather-detail";
+import GetWeatherForecast from "~/actions/get-weather-forecast";
 
 interface ActionDefinitions {
     [key: string]: ActionDefinition
@@ -174,6 +178,7 @@ export let actions: ActionDefinitions = {
     'dnd.set': SetFocusMode,
     'file.select': SelectFile,
     'selectphoto': SelectPhoto,
+    'deletephotos': DeletePhotos,
     'askllm': AskLLM,
     'setstoredcontent': SetStoredContent,
     'getstoredcontent': GetStoredContent,
@@ -182,6 +187,9 @@ export let actions: ActionDefinitions = {
     'getclipboard': GetClipboard,
     'getcurrentlocation': GetCurrentLocation,
     'adjustdate': AdjustDate,
+    'weather.currentconditions': GetWeatherConditions,
+    'properties.weather.conditions': GetWeatherDetail,
+    'weather.forecast': GetWeatherForecast,
 };
 
 export interface ToggleSetParameters {
