@@ -784,9 +784,9 @@ export function renderTreeItems(data: Array<DictionaryItem>) {
         if (itemType === ItemType.Dictionary || itemType === ItemType.Array) {
             const childItems: DictionaryItem[] = itemType === ItemType.Dictionary
                 // @ts-ignore
-                ? item.WFValue.Value.Value["WFDictionaryFieldValueItems"] ?? []
+                ? item.WFValue?.Value?.Value?.WFDictionaryFieldValueItems ?? []
                 // @ts-ignore
-                : item.WFValue.Value ?? [];
+                : item.WFValue?.Value ?? [];
 
             children.push(...renderTreeItems(childItems));
             // @ts-ignore
