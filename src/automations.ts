@@ -1,6 +1,6 @@
 import {ActionDefinition} from "~/actions";
 import {renderActionHeader, renderParameters} from "~/render";
-import {escapeHTML, renderValue} from "~/value";
+import {renderValue} from "~/value";
 
 import Wifi from "~/automations/wifi";
 import Bluetooth from "~/automations/bluetooth";
@@ -73,12 +73,12 @@ export function renderEnumValue(titles: EnumTitles, value: string | undefined, d
 // Shortcuts stores a single selection as a string and several as an array.
 export function renderNameList(names: string | string[] | undefined, placeholder: string): HTMLElement {
     const nameList = Array.isArray(names) ? names : [names];
-    const escapedNames = nameList.filter(name => name).map(name => escapeHTML(String(name)));
-    if (!escapedNames.length) {
+    const presentNames = nameList.filter(name => name).map(name => String(name));
+    if (!presentNames.length) {
         return renderValue(undefined, placeholder);
     }
 
-    return renderValue(escapedNames.join(', '));
+    return renderValue(presentNames.join(', '));
 }
 
 export function humanizeTriggerIdentifier(identifier: string): string {

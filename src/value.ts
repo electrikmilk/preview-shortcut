@@ -8,10 +8,10 @@ export function renderValue(value?: any, placeholder: string = 'Value'): HTMLEle
         container.className = 'sp-value';
         switch (typeof value) {
             case 'string':
-                container.innerHTML = value;
+                container.textContent = value;
                 break;
             case 'number':
-                container.innerHTML = `${value}`;
+                container.textContent = `${value}`;
                 break;
             case 'boolean':
                 container.className = '';
@@ -40,7 +40,7 @@ export function renderValue(value?: any, placeholder: string = 'Value'): HTMLEle
         }
     } else if (placeholder) {
         container.className = 'sp-placeholder-value';
-        container.innerHTML = placeholder;
+        container.textContent = placeholder;
     }
     return container;
 }
@@ -132,7 +132,7 @@ function renderObjectValue(container: HTMLElement, value?: any) {
         }
 
         if (value.Value["string"]) {
-            container.innerHTML = value.Value["string"];
+            container.textContent = value.Value["string"];
             return;
         }
 
@@ -184,7 +184,7 @@ function renderObjectValue(container: HTMLElement, value?: any) {
 }
 
 export function escapeHTML(unsafe: string): string {
-    return unsafe.replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    return unsafe.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;").replace(/'/g, "&#039;")
 }
 

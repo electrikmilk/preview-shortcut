@@ -1,7 +1,7 @@
 import {ActionData, dev, Log, ShortcutData, WFWorkflowTrigger} from "~/main";
 import {ActionDefinition, actions, actionText, missingFormalDefinition} from "~/actions";
 import {automations, humanizeTriggerIdentifier, missingFormalAutomationDefinition} from "~/automations";
-import {renderInlineRef, renderUnstyledValue, renderValue} from "~/value";
+import {escapeHTML, renderInlineRef, renderUnstyledValue, renderValue} from "~/value";
 import {DictionaryItem} from "~/actions/dictionary";
 import {applyStyles, renderClass, renderElement, renderText} from "~/element";
 import {Colors} from "~/colors";
@@ -285,7 +285,7 @@ export function renderContainer(...content: HTMLElement[]) {
 export function renderHeader(media: string | null, title: string): HTMLElement {
     const actionTitle = document.createElement('div');
     actionTitle.className = 'sp-action-title';
-    actionTitle.innerHTML = title;
+    actionTitle.textContent = title;
 
     return renderListItem(media, title ? actionTitle.outerHTML : '');
 }
@@ -365,7 +365,7 @@ export function renderParameters(actionData: ActionDefinition | null, parameters
             // @ts-ignore
             key = actionData.params[key];
         }
-        ul.appendChild(renderListItem(null, key, renderValue(value, key)));
+        ul.appendChild(renderListItem(null, escapeHTML(key), renderValue(value, key)));
     }
     li.appendChild(ul);
 
