@@ -433,7 +433,7 @@ export function renderInputs(shortcut: ShortcutData) {
     card.className = 'card sp-linked-action';
     card.id = 'shortcut-input'
 
-    let inputs = [];
+    let inputs: string[] = [];
     if (shortcut.WFWorkflowInputContentItemClasses) {
         if (shortcut.WFWorkflowInputContentItemClasses.length === Object.keys(contentItemTypes).length) {
             inputs = ['Any'];
