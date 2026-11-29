@@ -22,6 +22,30 @@ import {renderClass, renderElement} from "~/element";
 
 let preview: HTMLDivElement | null;
 
+const numericCharacterReference = /&#(?:x([0-9a-fA-F]+)|([0-9]+));/g;
+
+// @plist/xml.parse leaves numeric character references such as &#xA; undecoded.
+function decodeCharacterReferences(value: unknown): unknown {
+    if (typeof value === 'string') {
+        return value.replace(numericCharacterReference, (_reference: string, hexCode?: string, decimalCode?: string): string =>
+            String.fromCodePoint(hexCode ? parseInt(hexCode, 16) : Number(decimalCode))
+        );
+    }
+    if (Array.isArray(value)) {
+        return value.map(decodeCharacterReferences);
+    }
+    if (value !== null && Object.getPrototypeOf(value) === Object.prototype) {
+        return Object.fromEntries(
+            Object.entries(value as Record<string, unknown>).map(([key, entry]) => [key, decodeCharacterReferences(entry)])
+        );
+    }
+    return value;
+}
+
+function parsePlist(data: string | ArrayBuffer): ShortcutData {
+    return decodeCharacterReferences(parse(data)) as ShortcutData;
+}
+
 // Framework7's typings omit toolbar.init(), which also enables the iOS glass tabbar highlight on press
 type Framework7Toolbar = Framework7['toolbar'] & { init(tabbarEl: HTMLElement): void };
 
@@ -162,8 +186,7 @@ export class ShortcutPreview {
 
     load(data: string | ShortcutData) {
         if (data instanceof ArrayBuffer) {
-            // @ts-ignore
-            this.data = parse(data);
+            this.data = parsePlist(data);
             this.preview();
             return;
         } else if (typeof data === 'object') {
@@ -174,8 +197,7 @@ export class ShortcutPreview {
         try {
             this.data = JSON.parse(String(data));
         } catch (e) {
-            // @ts-ignore
-            this.data = parse(data);
+            this.data = parsePlist(data);
         }
         this.preview();
     }
