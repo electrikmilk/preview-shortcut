@@ -283,11 +283,7 @@ export function renderContainer(...content: HTMLElement[]) {
 }
 
 export function renderHeader(media: string | null, title: string): HTMLElement {
-    const actionTitle = document.createElement('div');
-    actionTitle.className = 'sp-action-title';
-    actionTitle.textContent = title;
-
-    return renderListItem(media, title ? actionTitle.outerHTML : '');
+    return renderListItem(media, title ? `<div class="sp-action-title">${escapeHTML(title)}</div>` : '');
 }
 
 export function renderActionContent(...content: HTMLElement[]): HTMLElement {
@@ -786,44 +782,18 @@ export function renderTreeItems(data: Array<DictionaryItem>) {
         // Shortcuts treats a missing WFItemType as Text, and Cherri v2.4.0 omits it for text items.
         const itemType = item.WFItemType ?? ItemType.Text;
         if (itemType === ItemType.Dictionary || itemType === ItemType.Array) {
-            let items: DictionaryItem[] = [];
-
-            if (itemType === ItemType.Dictionary) {
+            const childItems: DictionaryItem[] = itemType === ItemType.Dictionary
                 // @ts-ignore
-                items = item.WFValue.Value.Value["WFDictionaryFieldValueItems"] ?? [];
-            }
-            if (itemType === ItemType.Array) {
+                ? item.WFValue.Value.Value["WFDictionaryFieldValueItems"] ?? []
                 // @ts-ignore
-                items = item.WFValue.Value ?? [];
-            }
+                : item.WFValue.Value ?? [];
 
-            children.push(...renderTreeItems(items));
+            children.push(...renderTreeItems(childItems));
             // @ts-ignore
-            values = renderElement('div', {className: 'fade'}, renderText(`${items.length} items`));
+            values = renderElement('div', {className: 'fade'}, renderText(`${childItems.length} items`));
         }
 
-        let itemTypeName;
-        switch (itemType) {
-            case ItemType.Number:
-                itemTypeName = 'Number';
-                break;
-            case ItemType.Dictionary:
-                itemTypeName = 'Dictionary';
-                break;
-            case ItemType.Boolean:
-                itemTypeName = 'Boolean';
-                break;
-            case ItemType.Array:
-                itemTypeName = 'Array';
-                break;
-            case ItemType.Text:
-                itemTypeName = 'Text';
-                break;
-            case ItemType.File:
-                itemTypeName = 'File';
-                break;
-        }
-
+        let itemTypeName: string | undefined = ItemType[itemType];
         if (!itemTypeName) {
             itemTypeName = typeof item;
             values = renderUnstyledValue(item);
