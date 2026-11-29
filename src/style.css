@@ -7,14 +7,6 @@
         --f7-treeview-toggle-color: rgba(159, 159, 159, .5);
     }
 
-    .sp-preview input[type=checkbox]:not(:checked) + .toggle-icon {
-        background: #39393e !important;
-    }
-
-    .sp-preview input[type=checkbox]:not(:checked) + .toggle-icon:before {
-        background: #39393e !important;
-    }
-
     .sp-preview .sp-header {
         background: #333233 !important;
         color: #fafafa !important;
@@ -27,9 +19,17 @@
 
     .sp-container {
         background: #141414 !important;
+        /* Framework7 only applies its dark glass under a .dark class, so mirror its .ios .dark values here */
+        --f7-glass-bg-color: rgba(50, 50, 50, 0.5);
+        --f7-glass-shadow: inset -2px -2px 0.5px -2.5px rgba(255, 255, 255, 0.4), inset 3px 3px 0.5px -3.5px rgba(255, 255, 255, 0.4), inset 2px 2px 0.5px -2px #262626, inset -2px -2px 0.5px -2px #262626, inset 0 0 5px 1px #141414, inset 0 0 0 1px rgba(255, 255, 255, 0.15), inset 0 0 10px 0 rgba(255, 255, 255, 0.075), inset 0 0 24px 0 rgba(255, 255, 255, 0.05), 0 0 25px 0 rgba(0, 0, 0, 0.15);
+        --f7-glass-shadow-thumb: inset 3px 3px 0px -3.5px #ffffff, inset -3px -3px 0px -3.5px #ffffff, inset -0.5px -0.5px 0px rgba(255, 255, 255, 0.5), inset 0.5px 0.5px 0px rgba(255, 255, 255, 0.1), inset -3px 3px 0px -3.5px rgba(255, 255, 255, 0.25), inset 0px -5px 0px -3.5px rgba(255, 255, 255, 0.25), inset 0px -5px 5px rgba(255, 255, 255, 0.25);
+        --f7-bars-text-color: #fff;
+        --f7-tabbar-link-highlight-bg-color: rgba(255, 255, 255, 0.15);
+        --f7-tabbar-link-highlight-active-bg-color: rgba(255, 255, 255, 0.1);
+        --f7-toggle-inactive-border-color: #39393e;
     }
 
-    .sp-container .sp-open-details, .sp-container .sp-show-variables {
+    .sp-container .sp-show-variables {
         background: #333233 !important;
     }
 
@@ -124,27 +124,15 @@
     }
 
     .sp-container .sp-modal .sp-modal-content {
-        background: #121212 !important;
+        --f7-bars-bg-color: #121212;
     }
 
     .sp-container .sp-variables-container {
         background: #12121299 !important;
     }
 
-    .sp-container .segmented .button {
-        color: #ffffff;
-    }
-
-    .sp-container .block-header {
+    .sp-container .block-title {
         color: #6e6e6d !important;
-    }
-
-    .sp-container .segmented {
-        background: #363633;
-    }
-
-    .sp-container .segmented-highlight {
-        background-color: #505051 !important;
     }
 }
 
@@ -458,6 +446,7 @@
 }
 
 .sp-container .toggle {
+    --f7-toggle-active-bg-color: #34c759;
     user-select: none;
     pointer-events: none;
     transform: scale(0.8);
@@ -549,14 +538,27 @@
     border-bottom: 0.1rem solid #e6e6e6;
 }
 
+.sp-container .navbar {
+    --f7-navbar-height: 44px;
+}
+
+.sp-modal-content .navbar {
+    width: auto;
+    margin: 1rem 0.5rem 0;
+}
+
+/* The tabbar doesn't float over scrolling content, so drop its scroll-edge fade as Framework7 does for .navbar ~ .toolbar-top */
+.sp-modal-content .tabbar::before,
+.sp-modal-content .tabbar::after {
+    display: none;
+}
+
 .sp-open-details {
     position: absolute;
     top: 2rem;
     right: 2rem;
     z-index: 10;
-    background: #ffffff;
-    padding: 0.5rem;
-    border-radius: 0.5rem;
+    width: 44px;
 }
 
 /* Variables */
@@ -601,7 +603,8 @@
 }
 
 .sp-modal-content {
-    background: #e7e7e8;
+    --f7-bars-bg-color: #e7e7e8;
+    background: var(--f7-bars-bg-color);
     box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, .3);
     border-radius: 0.5rem;
 }

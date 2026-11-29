@@ -521,24 +521,8 @@ export function renderVariables(actionData: Array<ActionData>): void {
 export function renderDetails(shortcut: ShortcutData): void {
     container.appendChild(renderClass('sp-modal',
         renderClass('sp-modal-content',
-            renderElement('div', {style: 'margin:1rem'},
-                renderElement('div', {style: 'text-align:right'},
-                    renderElement('div', {
-                            className: 'link text-color-blue',
-                            onclick: toggleModal,
-                        },
-                        renderInlineIcon('xmark'),
-                    ),
-                ),
-                renderSegmentedControl([
-                    {
-                        text: 'Details',
-                    },
-                    {
-                        text: 'Setup',
-                    },
-                ]),
-            ),
+            renderNavbarIconLink('xmark', 'Close Shortcut Details', toggleModal),
+            renderTabbar(['Details', 'Setup']),
             renderClass('tabs',
                 renderElement('div', {
                     className: 'tab tab-active',
@@ -552,14 +536,25 @@ export function renderDetails(shortcut: ShortcutData): void {
         )
     ))
 
-    container.appendChild(renderElement('div', {
-            className: 'link text-color-blue sp-open-details',
-            onclick: toggleModal,
-            ariaLabel: 'View Shortcut Details',
-            title: 'Shortcut Details',
-        },
-        renderInlineIcon('info_circle'),
+    container.appendChild(renderClass('sp-open-details',
+        renderNavbarIconLink('info', 'View Shortcut Details', toggleModal),
     ));
+}
+
+function renderNavbarIconLink(icon: string, label: string, onclick: () => void): HTMLElement {
+    return renderClass('navbar',
+        renderClass('navbar-inner',
+            renderClass('right',
+                renderElement('a', {
+                    className: 'link icon-only',
+                    role: 'button',
+                    ariaLabel: label,
+                    title: label,
+                    onclick,
+                }, renderInlineIcon(icon)),
+            ),
+        ),
+    );
 }
 
 function renderDetailsTab(shortcut: ShortcutData): HTMLElement[] {
@@ -574,7 +569,7 @@ function renderDetailsTab(shortcut: ShortcutData): HTMLElement[] {
                     shortcut.WFWorkflowTypes.includes(workflows.ShowInSearch) : false)
             ),
         ),
-        renderBlockHeader('Mac'),
+        renderBlockTitle('Mac'),
         renderInsetList(
             renderListItem(renderActionIcon('macwindow', 'white', Colors.Gray), 'Pin in Menu Bar',
                 renderValue(shortcut.WFWorkflowTypes ?
@@ -603,7 +598,7 @@ function renderDetailsTab(shortcut: ShortcutData): HTMLElement[] {
                     shortcut.WFWorkflowTypes.includes(workflows.ReceivesInputFromSearch) : false)
             ),
         ),
-        renderBlockHeader('Apple Watch'),
+        renderBlockTitle('Apple Watch'),
         renderInsetList(
             renderListItem(null, 'Show on Apple Watch',
                 renderValue(shortcut.WFWorkflowTypes ?
@@ -613,11 +608,11 @@ function renderDetailsTab(shortcut: ShortcutData): HTMLElement[] {
     ];
 }
 
-export function renderBlockHeader(header: string): HTMLElement {
+export function renderBlockTitle(title: string): HTMLElement {
     return renderElement('div', {
-        className: 'block-header',
-        innerText: header.toUpperCase(),
-        style: 'text-align:left'
+        className: 'block-title',
+        innerText: title,
+        style: 'text-align:left',
     })
 }
 
@@ -720,31 +715,18 @@ export function renderScrollableContent(...content: HTMLElement[]) {
     return renderClass('sp-scrollable-action-content', ...content)
 }
 
-interface SegmentedButton {
-    text: string
-}
+export function renderTabbar(tabNames: string[]): HTMLElement {
+    const tabLinks = tabNames.map((tabName, index) => renderElement('a', {
+        href: '#tab-' + tabName.toLowerCase(),
+        className: index === 0 ? 'tab-link tab-link-active' : 'tab-link',
+        innerText: tabName,
+    }));
 
-export function renderSegmentedControl(buttons: Array<SegmentedButton>) {
-    const segmented = renderElement('p', {className: 'segmented segmented-strong'});
-    for (const i in buttons) {
-        const props = buttons[i];
-        const button = renderElement('a', {
-            href: '#tab-' + props.text.toLowerCase(),
-            className: 'button tab-link',
-            innerText: props.text
-        })
-        if (i === "0") {
-            button.classList.add('button-active');
-        }
-        button.onclick = () => {
-            segmented.querySelectorAll('a')?.forEach(b => b.classList.remove('button-active'));
-            button.classList.add('button-active');
-        };
-        segmented.appendChild(button);
-    }
-    segmented.appendChild(renderElement('span', {className: 'segmented-highlight'}))
-
-    return segmented
+    return renderClass('toolbar tabbar',
+        renderClass('toolbar-inner',
+            renderClass('toolbar-pane', ...tabLinks),
+        ),
+    );
 }
 
 enum ItemType {

@@ -22,6 +22,9 @@ import {renderClass, renderElement} from "~/element";
 
 let preview: HTMLDivElement | null;
 
+// Framework7's typings omit toolbar.init(), which also enables the iOS glass tabbar highlight on press
+type Framework7Toolbar = Framework7['toolbar'] & { init(tabbarEl: HTMLElement): void };
+
 export const dev = import.meta.env.DEV ?? false;
 
 export interface PreviewOptions {
@@ -217,6 +220,8 @@ export class ShortcutPreview {
         }
         if (this.meta) {
             renderDetails(this.data)
+            const toolbar = this.framework7.toolbar as Framework7Toolbar
+            toolbar.init(rootContainer.querySelector('.sp-modal .tabbar') as HTMLElement)
         }
 
         if (this.header) {
