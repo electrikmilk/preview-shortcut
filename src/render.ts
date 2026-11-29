@@ -779,7 +779,6 @@ export function renderTreeItems(data: Array<DictionaryItem>) {
             }
         }
 
-        // Shortcuts treats a missing WFItemType as Text, and Cherri v2.4.0 omits it for text items.
         const itemType = item.WFItemType ?? ItemType.Text;
         if (itemType === ItemType.Dictionary || itemType === ItemType.Array) {
             const childItems: DictionaryItem[] = itemType === ItemType.Dictionary
