@@ -299,9 +299,10 @@
     transform: rotate(180deg);
 }
 
+/* .list raises .item-title above Framework7's .list .item-title, which wins on order when a host loads Framework7 after this stylesheet. */
 .sp-container .sp-action-title,
 .sp-container .sp-output-surface-behavior,
-.sp-container .item-title,
+.sp-container .list .item-title,
 .sp-container .sp-value,
 .sp-container .sp-placeholder-value,
 .sp-container table th {
