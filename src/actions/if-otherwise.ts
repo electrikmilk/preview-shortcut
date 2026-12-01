@@ -33,6 +33,12 @@ enum ParameterFilterPrefix {
     All = 1
 }
 
+// Dates reuse the less than (0) and greater than (2) codes
+const dateConditionTypes: Record<number, string> = {
+    0: 'is before',
+    2: 'is after',
+};
+
 interface RenderedConditions {
     header: HTMLElement[]
     conditionals: HTMLElement[]
@@ -169,6 +175,9 @@ function renderConditional(params: IfOtherwiseParameters): HTMLElement[] {
         case 1002:
             conditionType = 'is today';
             break;
+    }
+    if (params.WFDate !== undefined && params.WFCondition in dateConditionTypes) {
+        conditionType = dateConditionTypes[params.WFCondition];
     }
     conditional.push(renderValue(conditionType, 'Condition'));
 
