@@ -29,49 +29,36 @@ enum ParameterFilterPrefix {
     All = 1
 }
 
+interface RenderedConditions {
+    header: HTMLElement[]
+    conditionals: HTMLElement[]
+}
+
 export default {
     icon: 'arrow_branch',
     background: Colors.Gray,
     render: (container: HTMLElement, params: IfOtherwiseParameters) => {
-        let header: HTMLElement[] = [];
-        let conditionals: HTMLElement[] = [];
+        let rendered: RenderedConditions = {header: [], conditionals: []};
 
         switch (params.WFControlFlowMode) {
             case 2:
                 actions['conditional'].title = 'End If';
                 break;
             case 1:
-                actions['conditional'].title = 'Otherwise';
+                if (!hasConditions(params)) {
+                    actions['conditional'].title = 'Otherwise';
+                    break;
+                }
+
+                actions['conditional'].title = 'Otherwise if';
+                rendered = renderConditions(params);
                 break;
             default:
                 actions['conditional'].title = 'If';
-
-                if (params.WFConditions) {
-                    if (params.WFConditions.Value.WFActionParameterFilterPrefix !== ParameterFilterPrefix.None) {
-                        switch (params.WFConditions.Value.WFActionParameterFilterPrefix) {
-                            case ParameterFilterPrefix.Any:
-                                header.push(renderValue("Any"))
-                                break;
-                            case ParameterFilterPrefix.All:
-                                header.push(renderValue("All"))
-                                break;
-                        }
-                        header.push(actionText("are true"))
-                    }
-                    if (params.WFConditions.Value.WFActionParameterFilterTemplates) {
-                        if (params.WFConditions.Value.WFActionParameterFilterTemplates.length === 1) {
-                            header.push(...renderConditional(params.WFConditions.Value.WFActionParameterFilterTemplates[0]))
-                        } else {
-                            for (const condition of params.WFConditions.Value.WFActionParameterFilterTemplates) {
-                                conditionals.push(renderClass('sp-condition', renderContainer(...renderConditional(condition))))
-                            }
-                        }
-                    }
-                } else {
-                    header.push(...renderConditional(params));
-                }
+                rendered = renderConditions(params);
         }
 
+        const {header, conditionals} = rendered;
         const root = renderElement('div', {}, renderActionHeader(actions['conditional'], ...header));
         if (conditionals.length !== 0) {
             root.append(renderActionContent(
@@ -81,6 +68,47 @@ export default {
 
         return root;
     }
+}
+
+// A single condition is stored as flat parameters, more than one as WFConditions
+function hasConditions(params: IfOtherwiseParameters): boolean {
+    return params.WFConditions !== undefined || params.WFCondition !== undefined;
+}
+
+function renderConditions(params: IfOtherwiseParameters): RenderedConditions {
+    if (!params.WFConditions) {
+        return {header: renderConditional(params), conditionals: []};
+    }
+
+    const header: HTMLElement[] = [];
+    const conditionals: HTMLElement[] = [];
+    const {WFActionParameterFilterPrefix, WFActionParameterFilterTemplates} = params.WFConditions.Value;
+
+    if (WFActionParameterFilterPrefix !== ParameterFilterPrefix.None) {
+        switch (WFActionParameterFilterPrefix) {
+            case ParameterFilterPrefix.Any:
+                header.push(renderValue("Any"))
+                break;
+            case ParameterFilterPrefix.All:
+                header.push(renderValue("All"))
+                break;
+        }
+        header.push(actionText("are true"))
+    }
+
+    if (!WFActionParameterFilterTemplates) {
+        return {header, conditionals};
+    }
+
+    if (WFActionParameterFilterTemplates.length === 1) {
+        header.push(...renderConditional(WFActionParameterFilterTemplates[0]))
+    } else {
+        for (const condition of WFActionParameterFilterTemplates) {
+            conditionals.push(renderClass('sp-condition', renderContainer(...renderConditional(condition))))
+        }
+    }
+
+    return {header, conditionals};
 }
 
 function renderConditional(params: IfOtherwiseParameters): HTMLElement[] {
