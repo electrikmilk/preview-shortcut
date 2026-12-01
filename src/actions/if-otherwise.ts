@@ -9,6 +9,7 @@ interface IfOtherwiseParameters {
     WFInput: string | object
     WFConditionalActionString: string | object
     WFNumberValue: number | string | object
+    WFDuration: object
     WFControlFlowMode: number
     WFCondition: number
     WFConditions: WFConditions
@@ -156,6 +157,12 @@ function renderConditional(params: IfOtherwiseParameters): HTMLElement[] {
         case 1003:
             conditionType = 'between';
             break;
+        case 1000:
+            conditionType = 'is in the next';
+            break;
+        case 1001:
+            conditionType = 'is in the last';
+            break;
     }
     conditional.push(renderValue(conditionType, 'Condition'));
 
@@ -164,6 +171,9 @@ function renderConditional(params: IfOtherwiseParameters): HTMLElement[] {
     }
     if (params.WFNumberValue) {
         conditional.push(renderValue(params.WFNumberValue ?? null, 'Number'));
+    }
+    if (params.WFDuration) {
+        conditional.push(renderValue(params.WFDuration, 'Duration'));
     }
 
     return conditional;
