@@ -9,6 +9,9 @@ interface IfOtherwiseParameters {
     WFInput: string | object
     WFConditionalActionString: string | object
     WFNumberValue: number | string | object
+    WFAnotherNumber: number | string | object
+    WFDate: string | object
+    WFAnotherDate: string | object
     WFDuration: object
     WFControlFlowMode: number
     WFCondition: number
@@ -163,14 +166,26 @@ function renderConditional(params: IfOtherwiseParameters): HTMLElement[] {
         case 1001:
             conditionType = 'is in the last';
             break;
+        case 1002:
+            conditionType = 'is today';
+            break;
     }
     conditional.push(renderValue(conditionType, 'Condition'));
 
     if (params.WFConditionalActionString && (params.WFCondition !== 100 && params.WFCondition !== 101)) {
         conditional.push(renderValue(params.WFConditionalActionString, 'Text'));
     }
-    if (params.WFNumberValue) {
-        conditional.push(renderValue(params.WFNumberValue ?? null, 'Number'));
+    if (params.WFNumberValue !== undefined) {
+        conditional.push(renderValue(params.WFNumberValue, 'Number'));
+    }
+    if (params.WFAnotherNumber !== undefined) {
+        conditional.push(actionText('and'), renderValue(params.WFAnotherNumber, 'Number'));
+    }
+    if (params.WFDate) {
+        conditional.push(renderValue(params.WFDate, 'Date'));
+    }
+    if (params.WFAnotherDate) {
+        conditional.push(actionText('and'), renderValue(params.WFAnotherDate, 'Date'));
     }
     if (params.WFDuration) {
         conditional.push(renderValue(params.WFDuration, 'Duration'));
