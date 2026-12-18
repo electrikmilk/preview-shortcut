@@ -19,14 +19,6 @@
 
     .sp-container {
         background: #141414 !important;
-        /* Framework7 only applies its dark glass under a .dark class, so mirror its .ios .dark values here */
-        --f7-glass-bg-color: rgba(50, 50, 50, 0.5);
-        --f7-glass-shadow: inset -2px -2px 0.5px -2.5px rgba(255, 255, 255, 0.4), inset 3px 3px 0.5px -3.5px rgba(255, 255, 255, 0.4), inset 2px 2px 0.5px -2px #262626, inset -2px -2px 0.5px -2px #262626, inset 0 0 5px 1px #141414, inset 0 0 0 1px rgba(255, 255, 255, 0.15), inset 0 0 10px 0 rgba(255, 255, 255, 0.075), inset 0 0 24px 0 rgba(255, 255, 255, 0.05), 0 0 25px 0 rgba(0, 0, 0, 0.15);
-        --f7-glass-shadow-thumb: inset 3px 3px 0px -3.5px #ffffff, inset -3px -3px 0px -3.5px #ffffff, inset -0.5px -0.5px 0px rgba(255, 255, 255, 0.5), inset 0.5px 0.5px 0px rgba(255, 255, 255, 0.1), inset -3px 3px 0px -3.5px rgba(255, 255, 255, 0.25), inset 0px -5px 0px -3.5px rgba(255, 255, 255, 0.25), inset 0px -5px 5px rgba(255, 255, 255, 0.25);
-        --f7-bars-text-color: #fff;
-        --f7-tabbar-link-highlight-bg-color: rgba(255, 255, 255, 0.15);
-        --f7-tabbar-link-highlight-active-bg-color: rgba(255, 255, 255, 0.1);
-        --f7-toggle-inactive-border-color: #39393e;
     }
 
     .sp-container .sp-show-variables {

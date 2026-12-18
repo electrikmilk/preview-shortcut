@@ -151,6 +151,7 @@ export class ShortcutPreview {
     automations: boolean
     variables: boolean
     framework7: Framework7
+    darkColorScheme: MediaQueryList = window.matchMedia('(prefers-color-scheme: dark)')
 
     constructor(options: PreviewOptions) {
         if (dev) {
@@ -234,6 +235,10 @@ export class ShortcutPreview {
 
         const rootContainer = renderClass('sp-container ios');
         setContainer(rootContainer)
+
+        // Framework7 sets light variables on .ios, so the container needs .dark itself
+        rootContainer.classList.toggle('dark', this.darkColorScheme.matches)
+        this.darkColorScheme.onchange = ({matches}) => rootContainer.classList.toggle('dark', matches)
 
         resetContainers()
 
