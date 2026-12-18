@@ -152,6 +152,8 @@
 
 .sp-preview {
     all: initial;
+    /* `all: initial` resets to inline, which gives the absolute buttons no width to sit in. */
+    display: block;
     font-family: "SF Pro Text", system-ui, Helvetica, Arial, sans-serif;
     line-height: 1.6;
     color-scheme: light dark;
