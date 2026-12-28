@@ -87,6 +87,10 @@ import GetWeatherConditions from "~/actions/get-weather-conditions";
 import GetWeatherDetail from "~/actions/get-weather-detail";
 import GetWeatherForecast from "~/actions/get-weather-forecast";
 import GetNetworkDetails from "~/actions/get-network-details";
+import ChangeCase from "~/actions/change-case";
+import RandomNumber from "~/actions/random-number";
+import RoundNumber from "~/actions/round-number";
+import AddItemToList from "~/actions/add-item-to-list";
 
 interface ActionDefinitions {
     [key: string]: ActionDefinition
@@ -192,6 +196,10 @@ export let actions: ActionDefinitions = {
     'properties.weather.conditions': GetWeatherDetail,
     'weather.forecast': GetWeatherForecast,
     'getwifi': GetNetworkDetails,
+    'text.changecase': ChangeCase,
+    'number.random': RandomNumber,
+    'round': RoundNumber,
+    'additemtolist': AddItemToList,
 }
 
 export interface ToggleSetParameters {
