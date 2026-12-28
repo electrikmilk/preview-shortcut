@@ -33,10 +33,12 @@ enum ParameterFilterPrefix {
     All = 1
 }
 
-// Dates reuse the less than (0) and greater than (2) codes
+// Dates reuse the less than (0), less or equal (1), greater or equal (3) and greater than (2) codes
 const dateConditionTypes: Record<number, string> = {
     0: 'is before',
+    1: 'is on or before',
     2: 'is after',
+    3: 'is on or after',
 };
 
 interface RenderedConditions {
