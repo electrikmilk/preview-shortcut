@@ -348,7 +348,7 @@
 .sp-container .sp-value {
     background: #f2f7ff;
     word-break: break-word;
-    white-space: wrap;
+    white-space: pre-wrap;
     text-align: left !important;
 }
 
