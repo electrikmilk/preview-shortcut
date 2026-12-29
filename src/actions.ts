@@ -98,6 +98,7 @@ import GetURLComponent from "~/actions/get-url-component";
 import GetName from "~/actions/get-name";
 import TrimWhitespace from "~/actions/trim-whitespace";
 import FormatNumber from "~/actions/format-number";
+import CalculateStatistics from "~/actions/calculate-statistics";
 
 interface ActionDefinitions {
     [key: string]: ActionDefinition
@@ -214,6 +215,7 @@ export let actions: ActionDefinitions = {
     'getitemname': GetName,
     'text.trimwhitespace': TrimWhitespace,
     'format.number': FormatNumber,
+    'statistics': CalculateStatistics,
 }
 
 export interface ToggleSetParameters {
