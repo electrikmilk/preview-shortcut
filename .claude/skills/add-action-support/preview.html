@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Action preview</title>
+</head>
+<body>
+<div id="shortcut-preview"></div>
+<script type="module">
+    import {ShortcutPreview} from '/src/main.ts';
+
+    const response = await fetch('./reference.plist');
+    const actions = await response.text();
+    const preview = new ShortcutPreview({data: {}, header: false, meta: false});
+    preview.load(actions.replace(/(<plist[^>]*>)([\s\S]*)(<\/plist>)/, '$1<dict><key>WFWorkflowActions</key>$2</dict>$3'));
+</script>
+</body>
+</html>
