@@ -96,6 +96,7 @@ import GetDates from "~/actions/get-dates";
 import ExpandURL from "~/actions/expand-url";
 import GetURLComponent from "~/actions/get-url-component";
 import GetName from "~/actions/get-name";
+import TrimWhitespace from "~/actions/trim-whitespace";
 
 interface ActionDefinitions {
     [key: string]: ActionDefinition
@@ -210,6 +211,7 @@ export let actions: ActionDefinitions = {
     'url.expand': ExpandURL,
     'geturlcomponent': GetURLComponent,
     'getitemname': GetName,
+    'text.trimwhitespace': TrimWhitespace,
 }
 
 export interface ToggleSetParameters {
