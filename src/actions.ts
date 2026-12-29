@@ -91,6 +91,7 @@ import ChangeCase from "~/actions/change-case";
 import RandomNumber from "~/actions/random-number";
 import RoundNumber from "~/actions/round-number";
 import AddItemToList from "~/actions/add-item-to-list";
+import GetURLs from "~/actions/get-urls";
 
 interface ActionDefinitions {
     [key: string]: ActionDefinition
@@ -200,6 +201,7 @@ export let actions: ActionDefinitions = {
     'number.random': RandomNumber,
     'round': RoundNumber,
     'additemtolist': AddItemToList,
+    'detect.link': GetURLs,
 }
 
 export interface ToggleSetParameters {
