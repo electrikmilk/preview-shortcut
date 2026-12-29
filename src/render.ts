@@ -745,11 +745,11 @@ export function renderDictionary(data?: Array<DictionaryItem>) {
     const itemsSize = data ? data.length : 0;
     footer.innerText = itemsSize + ' item' + (itemsSize != 1 ? 's' : '');
 
-    return renderElement('div', {},
-        table,
-        renderClass('treeview', ...(data?.length ? renderTreeItems(data) : renderPlaceholderTreeItems())),
-        footer
-    )
+    const treeview = itemsSize
+        ? renderClass('treeview', ...renderTreeItems(data!))
+        : renderClass('treeview treeview-empty', ...renderPlaceholderTreeItems());
+
+    return renderElement('div', {}, table, treeview, footer)
 }
 
 function renderPlaceholderTreeItems(): HTMLElement[] {

@@ -440,6 +440,10 @@
     background: #f4f5f5;
 }
 
+.sp-container .treeview-empty .treeview-item {
+    pointer-events: none;
+}
+
 .sp-container .toggle {
     --f7-toggle-active-bg-color: #34c759;
     user-select: none;
