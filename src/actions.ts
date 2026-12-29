@@ -95,6 +95,7 @@ import GetURLs from "~/actions/get-urls";
 import GetDates from "~/actions/get-dates";
 import ExpandURL from "~/actions/expand-url";
 import GetURLComponent from "~/actions/get-url-component";
+import GetName from "~/actions/get-name";
 
 interface ActionDefinitions {
     [key: string]: ActionDefinition
@@ -208,6 +209,7 @@ export let actions: ActionDefinitions = {
     'detect.date': GetDates,
     'url.expand': ExpandURL,
     'geturlcomponent': GetURLComponent,
+    'getitemname': GetName,
 }
 
 export interface ToggleSetParameters {
