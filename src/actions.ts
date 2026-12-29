@@ -99,6 +99,7 @@ import GetName from "~/actions/get-name";
 import TrimWhitespace from "~/actions/trim-whitespace";
 import FormatNumber from "~/actions/format-number";
 import CalculateStatistics from "~/actions/calculate-statistics";
+import MakeArchive from "~/actions/make-archive";
 
 interface ActionDefinitions {
     [key: string]: ActionDefinition
@@ -216,6 +217,7 @@ export let actions: ActionDefinitions = {
     'text.trimwhitespace': TrimWhitespace,
     'format.number': FormatNumber,
     'statistics': CalculateStatistics,
+    'makezip': MakeArchive,
 }
 
 export interface ToggleSetParameters {
