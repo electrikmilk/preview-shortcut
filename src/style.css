@@ -396,7 +396,7 @@
     padding: .3rem .5rem;
 }
 
-.sp-container .sp-scrollable-action-content .sp-placeholder-value {
+.sp-container .sp-placeholder-value.sp-unstyled-value {
     opacity: .3;
 }
 

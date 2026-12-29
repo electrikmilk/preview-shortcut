@@ -4,7 +4,7 @@ import {renderElement} from "~/element";
 
 export function renderValue(value?: any, placeholder: string = 'Value'): HTMLElement {
     const container = document.createElement('div');
-    const isEmptyText = value?.Value?.string === '';
+    const isEmptyText = value?.WFSerializationType === 'WFTextTokenString' && !value.Value?.string;
     if (!isEmptyText && (value || typeof value === 'boolean' || value === 0)) {
         container.className = 'sp-value';
         switch (typeof value) {

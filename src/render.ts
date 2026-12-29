@@ -756,7 +756,7 @@ function renderPlaceholderTreeItems(): HTMLElement[] {
     return [renderTreeItem([]), renderTreeItem([]), renderTreeItem([])];
 }
 
-export function renderTreeItems(data: Array<DictionaryItem>) {
+export function renderTreeItems(data: Array<DictionaryItem>, parentType: ItemType = ItemType.Dictionary) {
     let items: HTMLElement[] = [];
     let idx = 0;
     for (let item of data) {
@@ -764,13 +764,10 @@ export function renderTreeItems(data: Array<DictionaryItem>) {
 
         let children: HTMLElement[] = [];
 
-        let key = null;
-        if (item.WFKey) {
-            key = renderUnstyledValue(item.WFKey, 'Key')
-        } else {
+        const key = parentType === ItemType.Array
             // @ts-ignore
-            key = renderElement('div', {className: 'fade'}, renderText(`Item ${idx}`));
-        }
+            ? renderElement('div', {className: 'fade'}, renderText(`Item ${idx}`))
+            : renderUnstyledValue(item.WFKey, 'Key');
 
         let values = renderUnstyledValue(item.WFValue, 'Value');
         if (item.WFValue) {
@@ -787,7 +784,7 @@ export function renderTreeItems(data: Array<DictionaryItem>) {
                 // @ts-ignore
                 : item.WFValue?.Value ?? [];
 
-            children.push(...renderTreeItems(childItems));
+            children.push(...renderTreeItems(childItems, itemType));
             // @ts-ignore
             values = renderElement('div', {className: 'fade'}, renderText(`${childItems.length} items`));
         }
