@@ -4,7 +4,8 @@ import {renderElement} from "~/element";
 
 export function renderValue(value?: any, placeholder: string = 'Value'): HTMLElement {
     const container = document.createElement('div');
-    if (value || typeof value === 'boolean' || value === 0) {
+    const isEmptyText = value?.Value?.string === '';
+    if (!isEmptyText && (value || typeof value === 'boolean' || value === 0)) {
         container.className = 'sp-value';
         switch (typeof value) {
             case 'string':
