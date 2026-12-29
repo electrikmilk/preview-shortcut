@@ -15,7 +15,7 @@ export default {
     background: Colors.Gray,
     render: (container: HTMLElement, params: CountParameters) => {
         return renderActionHeader(actions['count'],
-            renderValue(params['WFCountType'], 'Type'),
+            renderValue(params['WFCountType'] ?? 'Items'),
             actionText('in'),
             renderValue(params['Input'] ?? null, 'Input'),
         );
