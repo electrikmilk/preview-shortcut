@@ -14,7 +14,7 @@ export default {
     render: (container: HTMLElement, params: MakeArchiveParameters) => {
         container.className += ' sp-blue-action';
 
-        // Shortcuts stores the format without its leading dot, Cherri writes it with one
+        // Shortcuts stores the format without its leading dot, Cherri 3.0.1 and earlier wrote it with one
         const format = params.WFArchiveFormat ?? 'zip';
         const action = renderActionHeader(actions['makezip'],
             renderValue(typeof format === 'string' ? `.${format.replace(/^\./, '')}` : format),
