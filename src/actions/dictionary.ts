@@ -5,7 +5,7 @@ import {renderClass, renderElement} from "~/element";
 import {Colors} from "~/colors";
 
 interface DictionaryParameters {
-    WFItems: WFItems
+    WFItems?: WFItems
 }
 
 export interface WFItems {
@@ -45,7 +45,7 @@ export default {
 
         action.append(
             header,
-            renderClass('table-container', renderDictionary(params.WFItems.Value.WFDictionaryFieldValueItems)),
+            renderClass('table-container', renderDictionary(params.WFItems?.Value.WFDictionaryFieldValueItems)),
             renderElement('br')
         );
 

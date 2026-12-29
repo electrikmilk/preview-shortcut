@@ -734,7 +734,7 @@ enum ItemType {
     File = 5
 }
 
-export function renderDictionary(data: Array<DictionaryItem>) {
+export function renderDictionary(data?: Array<DictionaryItem>) {
     const table = document.createElement('table');
     const thead = document.createElement('thead');
     thead.innerHTML = '<tr><th>Key</th><th>Type</th><th>Value</th></tr>';
@@ -747,16 +747,16 @@ export function renderDictionary(data: Array<DictionaryItem>) {
 
     return renderElement('div', {},
         table,
-        renderClass('treeview', ...renderTreeItems(data)),
+        renderClass('treeview', ...(data?.length ? renderTreeItems(data) : renderPlaceholderTreeItems())),
         footer
     )
 }
 
-export function renderTreeItems(data: Array<DictionaryItem>) {
-    if (!data) {
-        return [renderTreeItem([]), renderTreeItem([]), renderTreeItem([])];
-    }
+function renderPlaceholderTreeItems(): HTMLElement[] {
+    return [renderTreeItem([]), renderTreeItem([]), renderTreeItem([])];
+}
 
+export function renderTreeItems(data: Array<DictionaryItem>) {
     let items: HTMLElement[] = [];
     let idx = 0;
     for (let item of data) {
