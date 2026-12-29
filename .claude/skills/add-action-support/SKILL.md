@@ -12,7 +12,7 @@ The Cherri skills live in `~/cherri/.claude/skills/`. Read `shortcuts-sync/SKILL
 ## Steps
 
 1. **List the states.** Check `src/actions.ts` for an existing renderer first. `grep -rn -A4 "'<identifier without is.workflow.actions.>'" ~/cherri/actions/` finds the Cherri functions, parameters and enums. One identifier can back several functions, and `cherri --action=` takes those function names. Cover each enum value, each optional parameter set and unset, literal and variable values, and every control flow mode.
-2. **Build them** in the scratchpad, one action per state, with a `#define name` not already in `shortcuts list`, then `cherri states.cherri --output=<scratchpad>/<name>.shortcut`. The file name becomes the imported name, so keep them identical. `rawAction()` writes states no function covers.
+2. **Build them** in the scratchpad, one action per state, with a `#define name` not already in `shortcuts list`, then `cherri states.cherri --output=<scratchpad>/<name>.shortcut`. The file name becomes the imported name, so keep them identical. `rawAction("is.workflow.actions.<identifier>")` with no parameters shows each action's placeholders and defaults, and it writes other states no function covers.
 3. **Import.** `open` the file and ask the user to click **Add Shortcut**. Ask them to set by hand any state Cherri cannot write, such as Ask Each Time. Importing the same name again makes a duplicate that step 5 rejects, so pick a new name.
 4. **Screenshot** from the repo root, telling the user not to touch the mouse while it runs:
 
@@ -27,6 +27,9 @@ The Cherri skills live in `~/cherri/.claude/skills/`. Read `shortcuts-sync/SKILL
    bash ~/cherri/.claude/skills/shortcuts-sync/scripts/shortcut-plist.sh "<name>" > .claude/skills/add-action-support/reference.plist
    ```
 
+   A placeholder where you set a value, or a default where you chose another, means Cherri wrote a key or value Shortcuts ignores. Take the right one from the ToolKit database (see `shortcuts-sync`), render that, and tell the user about the Cherri bug.
+
+   Options behind a disclosure arrow need it clicked before capturing, to get their labels.
 6. **Render** in `src/actions/<action>.ts` and register it in `src/actions.ts`.
 7. **Compare.** Run `yarn dev`, open `/.claude/skills/add-action-support/preview.html` on the port it prints and screenshot it with Chrome DevTools, emulating the color scheme Shortcuts uses. Fix differences until each state matches, then run `yarn build`. Stop the dev server and browser, and tell the user which test shortcuts they can delete.
 
